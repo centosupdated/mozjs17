@@ -1,7 +1,7 @@
 Summary:	JavaScript interpreter and libraries
 Name:		mozjs17
 Version:	17.0.0
-Release:	7%{?dist}
+Release:	10%{?dist}
 License:	GPLv2+ or LGPLv2+ or MPLv1.1
 Group:		Development/Languages
 URL:		http://www.mozilla.org/js/
@@ -16,6 +16,7 @@ Patch0:		js17-build-fixes.patch
 # makes mozjs to match js from xul 21
 Patch1:		js17-jsval.patch
 Patch2:         mozbug746112-no-decommit-on-large-pages.patch
+Patch3:         0001-Move-JS_BYTES_PER_WORD-out-of-config.h.patch
 
 %description
 JavaScript is the Netscape-developed object scripting language used in millions
@@ -43,6 +44,7 @@ rm js/src/ctypes/libffi -rf
 %patch2 -p1
 chmod a+x configure
 (cd js/src && autoconf-2.13)
+%patch3 -p1
 
 %build
 %configure --disable-static --with-system-nspr --enable-threadsafe --enable-readline
@@ -83,6 +85,16 @@ rm -f %{buildroot}%{_bindir}/js17-config
 %{_includedir}/js-17.0
 
 %changelog
+* Tue Mar 18 2014 Colin Walters <walters@redhat.com> - 17.0.0-10
+- Add patch to fix multilib conflict with -devel packages
+- Resolves: #1076420
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 17.0.0-9
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 17.0.0-8
+- Mass rebuild 2013-12-27
+
 * Mon Jun 17 2013 Dennis Gilmore <dennis@ausil.us> 17.0.0-7
 - disable failing find_vanilla_new_calls test 
 
